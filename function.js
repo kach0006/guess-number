@@ -11,6 +11,7 @@ let max;
 let computerGuess;
 let computerGuessText;
 let firstGuess = true;
+let attempts = 0;
 
 function typeText(element, text, speed = 50) {
   element.textContent = "";
@@ -29,6 +30,7 @@ function startGame() {
   min = 1;
   max = 100;
   firstGuess = true;
+  attempts = 0;
 
   lowGuess.classList.remove("inactive");
   highGuess.classList.remove("inactive");
@@ -39,6 +41,8 @@ function startGame() {
 }
 
 function makeGuess() {
+  attempts++;
+
   if (firstGuess) {
     computerGuess = Math.floor(Math.random() * (max - min + 1)) + min;
     computerGuessText = "My first guess is " + computerGuess;
@@ -78,7 +82,11 @@ highGuess.addEventListener("click", function () {
 });
 
 correctGuess.addEventListener("click", function () {
-  typeText(computerChat, "Yay, I guessed it!!!", 50);
+  typeText(
+    computerChat,
+    `Yay, I guessed it!!! It took me ${attempts} attempt${attempts > 1 ? "s" : ""}.`,
+    50,
+  );
   lowGuess.classList.add("inactive");
   highGuess.classList.add("inactive");
   correctGuess.classList.add("inactive");
